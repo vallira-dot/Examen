@@ -10,6 +10,7 @@ public abstract class ReservaEstudio implements Comprobable {
     private String estado;
     private Cliente cliente;
 
+    // Constructor para crear reservas nuevas desde el formulario (valida fecha >= hoy y fija estado inicial "Agendada")
     public ReservaEstudio(String codigoReserva, LocalDate fecha, int duracionHoras, int cantidadMusicos, Cliente cliente) {
         setCodigoReserva(codigoReserva);
         setFecha(fecha);
@@ -19,9 +20,24 @@ public abstract class ReservaEstudio implements Comprobable {
         this.estado = "Agendada";
     }
 
+    // Constructor sobrecargado para reconstruir reservas desde la base de datos (permite fechas pasadas y estado guardado)
+    public ReservaEstudio(String codigoReserva, LocalDate fecha, int duracionHoras, int cantidadMusicos, String estado, Cliente cliente) {
+        setCodigoReserva(codigoReserva);
+        if (fecha == null) {
+            throw new IllegalArgumentException("La fecha no puede ser nula.");
+        }
+        this.fecha = fecha;
+        setDuracionHoras(duracionHoras);
+        setCantidadMusicos(cantidadMusicos);
+        setEstado(estado);
+        setCliente(cliente);
+    }
+
     public abstract int calcularCostoTotal();
 
-    public String getCodigoReserva() { return codigoReserva; }
+    public String getCodigoReserva() {
+        return codigoReserva;
+    }
 
     private void setCodigoReserva(String codigoReserva) {
         if (codigoReserva == null || !codigoReserva.matches("^RES-\\d{3}$")) {
@@ -30,7 +46,9 @@ public abstract class ReservaEstudio implements Comprobable {
         this.codigoReserva = codigoReserva;
     }
 
-    public LocalDate getFecha() { return fecha; }
+    public LocalDate getFecha() {
+        return fecha;
+    }
 
     public void setFecha(LocalDate fecha) {
         if (fecha == null || fecha.isBefore(LocalDate.now())) {
@@ -39,7 +57,9 @@ public abstract class ReservaEstudio implements Comprobable {
         this.fecha = fecha;
     }
 
-    public int getDuracionHoras() { return duracionHoras; }
+    public int getDuracionHoras() {
+        return duracionHoras;
+    }
 
     public void setDuracionHoras(int duracionHoras) {
         if (duracionHoras < 1 || duracionHoras > 12) {
@@ -48,7 +68,9 @@ public abstract class ReservaEstudio implements Comprobable {
         this.duracionHoras = duracionHoras;
     }
 
-    public int getCantidadMusicos() { return cantidadMusicos; }
+    public int getCantidadMusicos() {
+        return cantidadMusicos;
+    }
 
     public void setCantidadMusicos(int cantidadMusicos) {
         if (cantidadMusicos < 1 || cantidadMusicos > 15) {
@@ -57,17 +79,40 @@ public abstract class ReservaEstudio implements Comprobable {
         this.cantidadMusicos = cantidadMusicos;
     }
 
-    public String getEstado() { return estado; }
+    public String getEstado() {
+        return estado;
+    }
 
     public void setEstado(String estado) {
-        if (!estado.equals("Agendada") && !estado.equals("En curso") &&
-                !estado.equals("Por pagar") && !estado.equals("Finalizada")) {
-            throw new IllegalArgumentException("Estado no válido.");
+        if (estado == null || (!estado.equals("Agendada") && !estado.equals("En curso") &&
+                !estado.equals("Por pagar") && !estado.equals("Finalizada"))) {
+            throw new IllegalArgumentException("Estado no válido. Debe ser: Agendada, En curso, Por pagar o Finalizada.");
         }
         this.estado = estado;
     }
 
-    public Cliente getCliente() { return cliente; }
+    // Método auxiliar para avanzar en el orden estricto (C6 / Variante R1)
+    public void avanzarEstado() {
+        switch (this.estado) {
+            case "Agendada":
+                this.estado = "En curso";
+                break;
+            case "En curso":
+                this.estado = "Por pagar";
+                break;
+            case "Por pagar":
+                this.estado = "Finalizada";
+                break;
+            case "Finalizada":
+                throw new IllegalStateException("Una reserva finalizada no admite modificaciones.");
+            default:
+                throw new IllegalStateException("Estado actual desconocido: " + this.estado);
+        }
+    }
+
+    public Cliente getCliente() {
+        return cliente;
+    }
 
     public void setCliente(Cliente cliente) {
         if (cliente == null) {
