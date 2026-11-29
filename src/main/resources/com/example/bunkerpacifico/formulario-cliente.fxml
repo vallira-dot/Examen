@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="320.0" prefWidth="480.0" styleClass="raiz" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+   <top>
+      <VBox prefHeight="50.0" prefWidth="100.0" styleClass="cabecera" BorderPane.alignment="TOP_LEFT">
+         <children>
+            <Label fx:id="lblTituloCliente" styleClass="titulo-pequeno" text="Nuevo cliente" />
+         </children>
+      </VBox>
+   </top>
+   <center>
+      <GridPane hgap="18.0" maxHeight="-Infinity" minHeight="150.0" prefHeight="133.0" prefWidth="460.0" vgap="18.0" BorderPane.alignment="CENTER">
+        <columnConstraints>
+          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+        </columnConstraints>
+        <rowConstraints>
+          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+        </rowConstraints>
+         <padding>
+            <Insets bottom="16.0" left="24.0" right="24.0" top="16.0" />
+         </padding>
+         <children>
+            <Label prefWidth="150.0" text="RUT" GridPane.hgrow="NEVER" GridPane.valignment="CENTER" />
+            <Label prefWidth="150.0" text="Nombre completo" GridPane.hgrow="NEVER" GridPane.rowIndex="1" GridPane.valignment="CENTER" />
+            <Label prefWidth="150.0" text="Teléfono" GridPane.hgrow="NEVER" GridPane.rowIndex="2" GridPane.valignment="CENTER" />
+            <Label fx:id="lblMensaje" prefWidth="150.0" styleClass="mensaje" GridPane.hgrow="NEVER" GridPane.rowIndex="3" />
+            <TextField fx:id="txtRut" minWidth="150.0" prefHeight="34.0" prefWidth="300.0" promptText="12345678-9" GridPane.columnIndex="1" GridPane.hgrow="NEVER">
+               <padding>
+                  <Insets bottom="8.0" left="12.0" right="12.0" top="8.0" />
+               </padding>
+            </TextField>
+            <TextField fx:id="txtNombre" minWidth="150.0" prefHeight="34.0" prefWidth="300.0" promptText="Nombre y apellidos" GridPane.columnIndex="1" GridPane.hgrow="NEVER" GridPane.rowIndex="1">
+               <padding>
+                  <Insets bottom="8.0" left="12.0" right="12.0" top="8.0" />
+               </padding>
+            </TextField>
+            <TextField fx:id="txtTelefono" minWidth="150.0" prefHeight="34.0" prefWidth="300.0" promptText="9 dígitos" GridPane.columnIndex="1" GridPane.hgrow="NEVER" GridPane.rowIndex="2">
+               <padding>
+                  <Insets bottom="8.0" left="12.0" right="12.0" top="8.0" />
+               </padding>
+            </TextField>
+         </children>
+         <BorderPane.margin>
+            <Insets />
+         </BorderPane.margin>
+      </GridPane>
+   </center>
+   <bottom>
+      <HBox fx:id="btnGuardar" alignment="CENTER_RIGHT" prefWidth="200.0" spacing="10.0" BorderPane.alignment="CENTER_RIGHT">
+         <padding>
+            <Insets bottom="20.0" left="20.0" right="20.0" />
+         </padding>
+         <children>
+            <Button fx:id="btnGuardarCli" mnemonicParsing="false" text="Cancelar" />
+            <Button fx:id="btnCancelarCli" mnemonicParsing="false" styleClass="btn-primario" text="Guardar" />
+         </children>
+      </HBox>
+   </bottom>
+   <stylesheets>
+      <URL value="@estilo/estilo.css" />
+      <URL value="@estilo.css" />
+   </stylesheets>
+</BorderPane>
