@@ -52,4 +52,16 @@ public class Cliente {
     public String toString() {
         return nombreCompleto + " (" + rut + ")";
     }
+
+    //Dos clientes con el mismo RUT son iguales, para que el ComboBox conserve la selección
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Cliente)) return false;
+        return rut.equals(((Cliente) o).rut);
+    }
+    @Override
+    public int hashCode() {
+        return rut.hashCode();
+    }
 }
