@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="640.0" prefWidth="720.0" styleClass="raiz" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+   <top>
+      <VBox prefWidth="100.0" styleClass="cabecera" BorderPane.alignment="CENTER">
+         <children>
+            <Label fx:id="lblTituloForm" styleClass="titulo-pequeno" text="Nueva reserva" />
+         </children>
+      </VBox>
+   </top>
+   <center>
+      <GridPane alignment="CENTER" hgap="12.0" minWidth="150.0" prefHeight="133.0" prefWidth="150.0" vgap="10.0" BorderPane.alignment="TOP_LEFT">
+        <columnConstraints>
+          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+        </columnConstraints>
+        <rowConstraints>
+          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+        </rowConstraints>
+         <padding>
+            <Insets bottom="20.0" left="24.0" right="24.0" top="20.0" />
+         </padding>
+         <children>
+            <Label prefWidth="150.0" text="Código" GridPane.valignment="CENTER" />
+            <Label prefWidth="150.0" text="Fecha" GridPane.rowIndex="1" GridPane.valignment="CENTER" />
+            <Label prefWidth="150.0" text="Duración (en horas)" GridPane.rowIndex="2" GridPane.valignment="CENTER" />
+            <Label prefWidth="150.0" text="Músicos" GridPane.rowIndex="3" GridPane.valignment="CENTER" />
+            <TextField fx:id="txtCodigo" editable="false" maxWidth="320.0" prefHeight="34.0" prefWidth="320.0" promptText="RES-001" GridPane.columnIndex="1" GridPane.hgrow="NEVER" />
+            <Label prefWidth="150.0" text="Tipo" GridPane.rowIndex="4" GridPane.valignment="CENTER" />
+            <Label prefWidth="150.0" text="Cliente" GridPane.rowIndex="5" GridPane.valignment="CENTER" />
+            <ComboBox fx:id="cmbTipo" maxWidth="320.0" prefHeight="34.0" prefWidth="320.0" GridPane.columnIndex="1" GridPane.hgrow="NEVER" GridPane.rowIndex="4" />
+            <Label styleClass="dato" text="Estado" GridPane.hgrow="NEVER" GridPane.rowIndex="6" />
+            <Label fx:id="lblEstado" text="Agendada" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+            <Label styleClass="etiqueta-negrita" text="Datos de sala de ensayo" GridPane.rowIndex="7" />
+            <Label text="Tamaño" GridPane.rowIndex="8" />
+            <HBox prefHeight="100.0" prefWidth="200.0" spacing="8.0" GridPane.columnIndex="1" GridPane.rowIndex="8">
+               <children>
+                  <ComboBox fx:id="cmbTamano" maxWidth="320.0" prefHeight="34.0" prefWidth="320.0" HBox.hgrow="NEVER" />
+               </children>
+            </HBox>
+            <Label styleClass="etiqueta-negrita" text="Datos de sesión de grabación" GridPane.rowIndex="9" />
+            <Label text="Pistas" GridPane.rowIndex="10" />
+            <Label fx:id="lblCostoEstimado" styleClass="dato" text="Costo estimado: $0" GridPane.hgrow="NEVER" GridPane.rowIndex="11" />
+            <Label fx:id="lblMensaje" styleClass="mensaje" GridPane.rowIndex="12" />
+            <TextField fx:id="txtFecha" maxWidth="320.0" prefHeight="34.0" prefWidth="320.0" promptText="YYYY-MM-DD" GridPane.columnIndex="1" GridPane.hgrow="NEVER" GridPane.rowIndex="1" />
+            <TextField fx:id="txtDuracion" maxWidth="320.0" prefHeight="34.0" prefWidth="320.0" promptText="1 a 12" GridPane.columnIndex="1" GridPane.hgrow="NEVER" GridPane.rowIndex="2" />
+            <TextField fx:id="txtMusicos" maxWidth="320.0" prefHeight="34.0" prefWidth="320.0" promptText="1 a 15" GridPane.columnIndex="1" GridPane.hgrow="NEVER" GridPane.rowIndex="3" />
+            <CheckBox fx:id="chkBackline" mnemonicParsing="false" text="Incluye backline" GridPane.columnIndex="2" GridPane.rowIndex="8" GridPane.valignment="CENTER" />
+            <CheckBox fx:id="chkIngeniero" mnemonicParsing="false" text="Incluye ingeniero" GridPane.columnIndex="2" GridPane.rowIndex="10" GridPane.valignment="CENTER" />
+            <Button fx:id="btnNuevoCliente" mnemonicParsing="false" styleClass="btn-secundario" text="Nuevo cliente" GridPane.columnIndex="2" GridPane.rowIndex="5" />
+            <ComboBox fx:id="cmbCliente" maxWidth="320.0" prefHeight="34.0" prefWidth="320.0" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+            <TextField fx:id="txtPistas" maxWidth="320.0" prefHeight="34.0" prefWidth="320.0" promptText="4 a 32" GridPane.columnIndex="1" GridPane.hgrow="NEVER" GridPane.rowIndex="10" />
+         </children>
+         <BorderPane.margin>
+            <Insets />
+         </BorderPane.margin>
+      </GridPane>
+   </center>
+   <bottom>
+      <HBox alignment="CENTER_RIGHT" prefWidth="200.0" spacing="10.0" BorderPane.alignment="CENTER_RIGHT">
+         <padding>
+            <Insets bottom="16.0" left="24.0" right="24.0" top="12.0" />
+         </padding>
+         <children>
+            <Button fx:id="btnCancelarRe" mnemonicParsing="false" text="Cancelar" HBox.hgrow="NEVER" />
+            <Button fx:id="btnGuardarRe" mnemonicParsing="false" styleClass="btn-primario" text="Guardar" HBox.hgrow="NEVER" />
+         </children>
+      </HBox>
+   </bottom>
+   <stylesheets>
+      <URL value="@estilo/estilo.css" />
+      <URL value="@estilo.css" />
+   </stylesheets>
+</BorderPane>
