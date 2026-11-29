@@ -15,7 +15,8 @@ public class SalaEnsayo extends ReservaEstudio {
                       int cantidadMusicos, Cliente cliente, String tamanoSala, boolean backline) {
         super(codigoReserva, fecha, duracionHoras, cantidadMusicos, cliente);
         setTamanoSala(tamanoSala);
-        this.backline = backline;
+        setBackline(backline);
+
     }
 
     // Constructor sobrecargado para reconstruir desde la base de datos
@@ -23,7 +24,8 @@ public class SalaEnsayo extends ReservaEstudio {
                       int cantidadMusicos, String estado, Cliente cliente, String tamanoSala, boolean backline) {
         super(codigoReserva, fecha, duracionHoras, cantidadMusicos, estado, cliente);
         setTamanoSala(tamanoSala);
-        this.backline = backline;
+        setBackline(backline);
+
     }
 
     public String getTamanoSala() {
@@ -46,13 +48,6 @@ public class SalaEnsayo extends ReservaEstudio {
         this.backline = backline;
     }
 
-    public void setBackline(String backlineTexto) {
-        if (backlineTexto == null ||
-                (!backlineTexto.equalsIgnoreCase("si") && !backlineTexto.equalsIgnoreCase("sí") && !backlineTexto.equalsIgnoreCase("no"))) {
-            throw new IllegalArgumentException("El campo backline debe ser 'si' o 'no'.");
-        }
-        this.backline = backlineTexto.equalsIgnoreCase("si") || backlineTexto.equalsIgnoreCase("sí");
-    }
 
     @Override
     public int calcularCostoTotal() {
@@ -74,5 +69,11 @@ public class SalaEnsayo extends ReservaEstudio {
                 " | Tamaño: " + tamanoSala +
                 " | Backline: " + (backline ? "si" : "no") +
                 " | Total: $" + calcularCostoTotal();
+    }
+
+    //RF2
+    @Override
+    public String getTipo() {
+        return "Sala de ensayo";
     }
 }

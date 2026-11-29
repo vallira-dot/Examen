@@ -15,7 +15,7 @@ public class SesionGrabacion extends ReservaEstudio {
                            int cantidadMusicos, Cliente cliente, int cantidadPistas, boolean conIngeniero) {
         super(codigoReserva, fecha, duracionHoras, cantidadMusicos, cliente);
         setCantidadPistas(cantidadPistas);
-        this.conIngeniero = conIngeniero;
+        setConIngeniero(conIngeniero);
     }
 
     // Constructor sobrecargado para reconstruir desde la base de datos
@@ -23,7 +23,8 @@ public class SesionGrabacion extends ReservaEstudio {
                            int cantidadMusicos, String estado, Cliente cliente, int cantidadPistas, boolean conIngeniero) {
         super(codigoReserva, fecha, duracionHoras, cantidadMusicos, estado, cliente);
         setCantidadPistas(cantidadPistas);
-        this.conIngeniero = conIngeniero;
+        setConIngeniero(conIngeniero);
+
     }
 
     public int getCantidadPistas() {
@@ -45,14 +46,6 @@ public class SesionGrabacion extends ReservaEstudio {
         this.conIngeniero = conIngeniero;
     }
 
-    public void setConIngeniero(String ingenieroTexto) {
-        if (ingenieroTexto == null ||
-                (!ingenieroTexto.equalsIgnoreCase("si") && !ingenieroTexto.equalsIgnoreCase("sí") && !ingenieroTexto.equalsIgnoreCase("no"))) {
-            throw new IllegalArgumentException("El campo ingeniero debe ser 'si' o 'no'.");
-        }
-        this.conIngeniero = ingenieroTexto.equalsIgnoreCase("si") || ingenieroTexto.equalsIgnoreCase("sí");
-    }
-
     @Override
     public int calcularCostoTotal() {
         int total = (getDuracionHoras() * TARIFA_HORA) + (cantidadPistas * TARIFA_PISTA);
@@ -70,5 +63,11 @@ public class SesionGrabacion extends ReservaEstudio {
                 " | Pistas: " + cantidadPistas +
                 " | Ingeniero: " + (conIngeniero ? "si" : "no") +
                 " | Total: $" + calcularCostoTotal();
+    }
+
+    //RF2
+    @Override
+    public String getTipo() {
+        return "Sesión de grabación";
     }
 }

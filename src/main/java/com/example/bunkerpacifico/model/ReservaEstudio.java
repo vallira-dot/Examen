@@ -12,6 +12,9 @@ public abstract class ReservaEstudio implements Comprobable {
 
     // Constructor para crear reservas nuevas desde el formulario (valida fecha >= hoy y fija estado inicial "Agendada")
     public ReservaEstudio(String codigoReserva, LocalDate fecha, int duracionHoras, int cantidadMusicos, Cliente cliente) {
+        if (fecha == null || fecha.isBefore(LocalDate.now())) {
+            throw new IllegalArgumentException("La fecha no puede ser anterior a hoy.");
+        }
         setCodigoReserva(codigoReserva);
         setFecha(fecha);
         setDuracionHoras(duracionHoras);
@@ -19,14 +22,10 @@ public abstract class ReservaEstudio implements Comprobable {
         setCliente(cliente);
         this.estado = "Agendada";
     }
-
-    // Constructor sobrecargado para reconstruir reservas desde la base de datos (permite fechas pasadas y estado guardado)
+    // Constructor sobrecargado para reconstruir reservas desde la base de datos
     public ReservaEstudio(String codigoReserva, LocalDate fecha, int duracionHoras, int cantidadMusicos, String estado, Cliente cliente) {
         setCodigoReserva(codigoReserva);
-        if (fecha == null) {
-            throw new IllegalArgumentException("La fecha no puede ser nula.");
-        }
-        this.fecha = fecha;
+        setFecha(fecha);
         setDuracionHoras(duracionHoras);
         setCantidadMusicos(cantidadMusicos);
         setEstado(estado);
@@ -49,10 +48,10 @@ public abstract class ReservaEstudio implements Comprobable {
     public LocalDate getFecha() {
         return fecha;
     }
-
+    //Se verifica que la fecha no sea nula
     public void setFecha(LocalDate fecha) {
-        if (fecha == null || fecha.isBefore(LocalDate.now())) {
-            throw new IllegalArgumentException("La fecha no puede ser anterior a hoy.");
+        if (fecha == null) {
+            throw new IllegalArgumentException("La fecha no puede ser nula.");
         }
         this.fecha = fecha;
     }
@@ -83,7 +82,7 @@ public abstract class ReservaEstudio implements Comprobable {
         return estado;
     }
 
-    public void setEstado(String estado) {
+    private void setEstado(String estado) {
         if (estado == null || (!estado.equals("Agendada") && !estado.equals("En curso") &&
                 !estado.equals("Por pagar") && !estado.equals("Finalizada"))) {
             throw new IllegalArgumentException("Estado no válido. Debe ser: Agendada, En curso, Por pagar o Finalizada.");
@@ -120,4 +119,6 @@ public abstract class ReservaEstudio implements Comprobable {
         }
         this.cliente = cliente;
     }
+    //RF2 pide una columna de tipo en la tabla
+    public abstract String getTipo();
 }
