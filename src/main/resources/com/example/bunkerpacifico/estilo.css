@@ -250,22 +250,22 @@
 }
 
 /* ===== Estados (I2): se asignan desde el controlador ===== */
-.estado-agendada {
+.table-row-cell.estado-agendada {
     -fx-background-color: #CCFBF1;
     -fx-text-fill: #0F766E;
 }
 
-.estado-en-curso {
+.table-row-cell.estado-en-curso {
     -fx-background-color: #FEF3C7;
     -fx-text-fill: #B45309;
 }
 
-.estado-por-pagar {
+.table-row-cell.estado-por-pagar {
     -fx-background-color: #FFEDD5;
     -fx-text-fill: #C2410C;
 }
 
-.estado-finalizada {
+.table-row-cell.estado-finalizada {
     -fx-background-color: #E5E7EB;
     -fx-text-fill: #4B5563;
 }
