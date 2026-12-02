@@ -275,7 +275,7 @@ public class FormularioReservaController {
         boolean mismoCliente = reservaEnEdicion != null && cliente.equals(reservaEnEdicion.getCliente())
                 && !"Finalizada".equals(reservaEnEdicion.getEstado());
         if (!mismoCliente && activasCliente >= MAX_CLIENTE) {
-            mostrarError("El cliente ya alcanzó el máximo de " + MAX_CLIENTE + " reservas activas.");
+            mostrarError("El cliente ya alcanzó el máximo permitido de " + MAX_CLIENTE + " reservas activas.");
             return false;
         }
 
