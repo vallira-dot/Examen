@@ -259,4 +259,13 @@ public class ReservaEstudioRepository implements ReservaEstudioDao {
             throw new SQLException("Tipo de reserva desconocido en BD: " + tipo);
         }
     }
+    //R4
+    public int costoConDescuento(ReservaEstudio reserva) throws SQLException {
+        int costo = reserva.calcularCostoTotal();
+        int activas = contarActivasPorRut(reserva.getCliente().getRut());
+        if (!"Finalizada".equals(reserva.getEstado()) && activas >= 3) {
+            return (int) Math.round(costo * 0.9);
+        }
+        return costo;
+    }
 }
