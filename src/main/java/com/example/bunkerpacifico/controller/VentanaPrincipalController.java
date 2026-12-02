@@ -76,7 +76,8 @@ public class VentanaPrincipalController {
         ));
         colTipo.setCellValueFactory(f -> new ReadOnlyObjectWrapper<>(f.getValue().getTipo()));
         colEstado.setCellValueFactory(f -> new ReadOnlyObjectWrapper<>(f.getValue().getEstado()));
-        colCosto.setCellValueFactory(f -> new ReadOnlyObjectWrapper<>(f.getValue().calcularCostoTotal()));
+        colCosto.setCellValueFactory(f -> new ReadOnlyObjectWrapper<>(costoConDescuentoSeguro(f.getValue())));
+
 
         tablaReservas.setRowFactory(tabla -> new TableRow<>() {
             @Override
@@ -111,7 +112,7 @@ public class VentanaPrincipalController {
     private void actualizarIndicadores() {
         int cantidad = reservaEstudios.size();
         int total = reservaEstudios.stream()
-                .mapToInt(ReservaEstudio::calcularCostoTotal)
+                .mapToInt(this::costoConDescuentoSeguro)
                 .sum();
 
         lblReservas.setText("Reservas: " + cantidad);
@@ -157,10 +158,20 @@ public class VentanaPrincipalController {
         }
 
         lblMensaje.setText("");
+        int costoBase = seleccionada.calcularCostoTotal();
+        int costoFinal = costoConDescuentoSeguro(seleccionada);
+
+        String detalle = seleccionada.generarComprobante();
+        if (costoFinal < costoBase) {
+            detalle += "\n----------------------------------------"
+                    + "\nDescuento(10%): -$" + (costoBase - costoFinal)
+                    + "\nTotal final con descuento: $" + costoFinal;
+        }
+
         Alert alerta = new Alert(Alert.AlertType.INFORMATION);
         alerta.setTitle("Comprobante de reserva");
         alerta.setHeaderText("Reserva " + seleccionada.getCodigoReserva());
-        alerta.setContentText(seleccionada.generarComprobante());
+        alerta.setContentText(detalle);
         alerta.showAndWait();
     }
 
@@ -248,6 +259,14 @@ public class VentanaPrincipalController {
             }
         } catch (IOException e) {
             lblMensaje.setText("No se pudo abrir el formulario de reserva: " + e.getMessage());
+        }
+    }
+
+    private int costoConDescuentoSeguro(ReservaEstudio reserva) {
+        try {
+            return repository.costoConDescuento(reserva);
+        } catch (SQLException e) {
+            return reserva.calcularCostoTotal();
         }
     }
 }

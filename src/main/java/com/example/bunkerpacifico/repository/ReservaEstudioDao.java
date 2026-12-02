@@ -14,4 +14,5 @@ public interface ReservaEstudioDao {
     String generarSiguienteCodigo() throws SQLException;
     int contarActivasPorRut(String rut) throws SQLException;
     int contarActivasPorTipoDb(String tipoReservaDb) throws SQLException;
+    int costoConDescuento(ReservaEstudio reserva) throws SQLException;
 }
