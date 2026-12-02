@@ -70,6 +70,6 @@
         </HBox>
     </bottom>
     <stylesheets>
-        <URL value="@estilo/estilo.css" />
+        <URL value="@estilo.css" />
     </stylesheets>
 </BorderPane>
