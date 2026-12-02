@@ -77,7 +77,7 @@ public class VentanaPrincipalController {
         colTipo.setCellValueFactory(f -> new ReadOnlyObjectWrapper<>(f.getValue().getTipo()));
         colEstado.setCellValueFactory(f -> new ReadOnlyObjectWrapper<>(f.getValue().getEstado()));
         colCosto.setCellValueFactory(f -> new ReadOnlyObjectWrapper<>(costoConDescuentoSeguro(f.getValue())));
-        //colCosto.setCellValueFactory(f -> new ReadOnlyObjectWrapper<>(f.getValue().calcularCostoTotal()));
+
 
         tablaReservas.setRowFactory(tabla -> new TableRow<>() {
             @Override
@@ -118,8 +118,7 @@ public class VentanaPrincipalController {
         lblReservas.setText("Reservas: " + cantidad);
         lblTotal.setText("Total: $" + total);
     }
-    //                .mapToInt(ReservaEstudio::calcularCostoTotal)
-    //                .sum();
+
     private void cargarReservas() {
         try {
             reservaEstudios.setAll(repository.listarTodas());

@@ -101,7 +101,7 @@ public class FormularioReservaController {
         recalcularCostoEstimado();
         if ("Finalizada".equals(r.getEstado())) bloquearEdicionFinalizada();
     }
-    //aqui
+    
     private void abrirDialogoNuevoCliente() {
         URL fxmlUrl = getClass().getResource("/com/example/bunkerpacifico/formulario-cliente.fxml");
         if (fxmlUrl == null) {
@@ -132,7 +132,7 @@ public class FormularioReservaController {
             mostrarError("No se pudo abrir el formulario de cliente: " + e.getMessage());
         }
     }
-    //aqui termina
+
     private void bloquearEdicionFinalizada() {
         for (var node : List.of(btnGuardarRe, txtFecha, txtDuracion, txtMusicos, txtPistas, cmbCliente, cmbTipo, cmbTamano, chkBackline, chkIngeniero)) {
             if (node != null) node.setDisable(true);
