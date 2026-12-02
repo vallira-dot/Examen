@@ -14,14 +14,16 @@ public class ClienteRepository implements ClienteDao {
 
     @Override
     public void insertar(Cliente cliente) throws SQLException {
+        validarClienteParaEscritura(cliente);
+
         String sql = "INSERT INTO clientes (rut, nombre_completo, telefono) VALUES (?, ?, ?)";
 
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
 
-            stmt.setString(1, cliente.getRut());
-            stmt.setString(2, cliente.getNombreCompleto());
-            stmt.setString(3, cliente.getTelefono());
+            stmt.setString(1, cliente.getRut().trim().toUpperCase());
+            stmt.setString(2, cliente.getNombreCompleto().trim());
+            stmt.setString(3, cliente.getTelefono().trim());
             stmt.executeUpdate();
         }
     }
@@ -54,14 +56,16 @@ public class ClienteRepository implements ClienteDao {
 
     @Override
     public boolean actualizar(Cliente cliente) throws SQLException {
+        validarClienteParaEscritura(cliente);
+
         String sql = "UPDATE clientes SET nombre_completo = ?, telefono = ? WHERE rut = ?";
 
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
 
-            stmt.setString(1, cliente.getNombreCompleto());
-            stmt.setString(2, cliente.getTelefono());
-            stmt.setString(3, cliente.getRut());
+            stmt.setString(1, cliente.getNombreCompleto().trim());
+            stmt.setString(2, cliente.getTelefono().trim());
+            stmt.setString(3, cliente.getRut().trim().toUpperCase());
             return stmt.executeUpdate() > 0;
         }
     }
@@ -84,5 +88,14 @@ public class ClienteRepository implements ClienteDao {
             }
         }
         return clientes;
+    }
+
+    private void validarClienteParaEscritura(Cliente cliente) {
+        if (cliente == null) {
+            throw new IllegalArgumentException("El cliente no puede ser nulo.");
+        }
+        if (cliente.getRut() == null || cliente.getRut().trim().isEmpty()) {
+            throw new IllegalArgumentException("El RUT del cliente no puede estar vacío.");
+        }
     }
 }

@@ -90,36 +90,38 @@ public class ReservaEstudioRepository implements ReservaEstudioDao {
         }
 
         String sql = "UPDATE reservas_estudio SET " +
-                "fecha = ?, duracion_horas = ?, cantidad_musicos = ?, estado = ?, cliente_rut = ?, " +
+                "tipo_reserva = ?, fecha = ?, duracion_horas = ?, cantidad_musicos = ?, estado = ?, cliente_rut = ?, " +
                 "tamano_sala = ?, backline = ?, cantidad_pistas = ?, con_ingeniero = ? " +
                 "WHERE codigo_reserva = ?";
 
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
 
-            stmt.setDate(1, Date.valueOf(reserva.getFecha()));
-            stmt.setInt(2, reserva.getDuracionHoras());
-            stmt.setInt(3, reserva.getCantidadMusicos());
-            stmt.setString(4, reserva.getEstado());
-            stmt.setString(5, reserva.getCliente().getRut());
+            stmt.setDate(2, Date.valueOf(reserva.getFecha()));
+            stmt.setInt(3, reserva.getDuracionHoras());
+            stmt.setInt(4, reserva.getCantidadMusicos());
+            stmt.setString(5, reserva.getEstado());
+            stmt.setString(6, reserva.getCliente().getRut());
 
             if (reserva instanceof SalaEnsayo) {
                 SalaEnsayo sala = (SalaEnsayo) reserva;
-                stmt.setString(6, sala.getTamanoSala());
-                stmt.setBoolean(7, sala.isBackline());
-                stmt.setNull(8, Types.INTEGER);
-                stmt.setNull(9, Types.BOOLEAN);
+                stmt.setString(1, "SALA_ENSAYO");
+                stmt.setString(7, sala.getTamanoSala());
+                stmt.setBoolean(8, sala.isBackline());
+                stmt.setNull(9, Types.INTEGER);
+                stmt.setNull(10, Types.BOOLEAN);
             } else if (reserva instanceof SesionGrabacion) {
                 SesionGrabacion sesion = (SesionGrabacion) reserva;
-                stmt.setNull(6, Types.VARCHAR);
-                stmt.setNull(7, Types.BOOLEAN);
-                stmt.setInt(8, sesion.getCantidadPistas());
-                stmt.setBoolean(9, sesion.isConIngeniero());
+                stmt.setString(1, "SESION_GRABACION");
+                stmt.setNull(7, Types.VARCHAR);
+                stmt.setNull(8, Types.BOOLEAN);
+                stmt.setInt(9, sesion.getCantidadPistas());
+                stmt.setBoolean(10, sesion.isConIngeniero());
             } else {
                 throw new IllegalArgumentException("Tipo de reserva no soportado: " + reserva.getClass().getSimpleName());
             }
 
-            stmt.setString(10, reserva.getCodigoReserva());
+            stmt.setString(11, reserva.getCodigoReserva());
             return stmt.executeUpdate() > 0;
         }
     }
@@ -159,6 +161,63 @@ public class ReservaEstudioRepository implements ReservaEstudioDao {
             }
         }
         return reservas;
+    }
+
+    @Override
+    public String generarSiguienteCodigo() throws SQLException {
+        String sql = "SELECT codigo_reserva FROM reservas_estudio ORDER BY codigo_reserva DESC LIMIT 1";
+
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql);
+             ResultSet rs = stmt.executeQuery()) {
+
+            if (rs.next()) {
+                String ultimoCodigo = rs.getString("codigo_reserva");
+                if (ultimoCodigo != null && ultimoCodigo.matches("RES-\\d{3,}")) {
+                    int numero = Integer.parseInt(ultimoCodigo.substring(4));
+                    return String.format("RES-%03d", numero + 1);
+                }
+            }
+        }
+        return "RES-001";
+    }
+
+    @Override
+    public int contarActivasPorRut(String rut) throws SQLException {
+        if (rut == null || rut.trim().isEmpty()) {
+            return 0;
+        }
+
+        String sql = "SELECT COUNT(*) FROM reservas_estudio " +
+                "WHERE cliente_rut = ? AND estado IN ('Agendada', 'En curso', 'Por pagar')";
+
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setString(1, rut.trim().toUpperCase());
+            try (ResultSet rs = stmt.executeQuery()) {
+                return rs.next() ? rs.getInt(1) : 0;
+            }
+        }
+    }
+
+    @Override
+    public int contarActivasPorTipoDb(String tipoReservaDb) throws SQLException {
+        if (tipoReservaDb == null || tipoReservaDb.trim().isEmpty()) {
+            return 0;
+        }
+
+        String sql = "SELECT COUNT(*) FROM reservas_estudio " +
+                "WHERE tipo_reserva = ? AND estado IN ('Agendada', 'En curso', 'Por pagar')";
+
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setString(1, tipoReservaDb.trim().toUpperCase());
+            try (ResultSet rs = stmt.executeQuery()) {
+                return rs.next() ? rs.getInt(1) : 0;
+            }
+        }
     }
 
     private ReservaEstudio mapearReserva(ResultSet rs) throws SQLException {

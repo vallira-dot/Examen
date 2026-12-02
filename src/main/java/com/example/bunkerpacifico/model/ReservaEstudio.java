@@ -31,8 +31,12 @@ public abstract class ReservaEstudio implements Comprobable {
         setEstado(estado);
         setCliente(cliente);
     }
-
     public abstract int calcularCostoTotal();
+
+    public int calcularCostoTotal(boolean aplicaDescuentoCliente) {
+        int costo = calcularCostoTotal();
+        return aplicaDescuentoCliente ? (int) Math.round(costo * 0.90) : costo;
+    }
 
     public String getCodigoReserva() {
         return codigoReserva;
@@ -121,4 +125,5 @@ public abstract class ReservaEstudio implements Comprobable {
     }
     //RF2 pide una columna de tipo en la tabla
     public abstract String getTipo();
+
 }
