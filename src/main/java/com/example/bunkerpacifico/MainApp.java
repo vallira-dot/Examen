@@ -11,7 +11,7 @@ import java.net.URL;
 
 public class MainApp extends Application {
 
-    private static final String FXML_PATH = "/com/example/bunkerpacifico/ventana-principal.fxml";
+    private static final String FXML_PATH = "/com/example/bunkerpacifico/ventana-login.fxml";
     private static final String CSS_PATH = "/com/example/bunkerpacifico/estilo.css";
 
     @Override
