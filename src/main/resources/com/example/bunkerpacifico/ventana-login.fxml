@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane prefHeight="700.0" prefWidth="1100.0" style="-fx-background-color: #F3F5F7;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.bunkerpacifico.controller.VentanaLoginController">
+
+    <BorderPane AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+
+        <top>
+            <VBox prefHeight="105.0" style="-fx-background-color: #182331;">
+                <HBox alignment="CENTER_LEFT" prefHeight="101.0" spacing="15.0">
+                    <padding>
+                        <Insets bottom="0.0" left="35.0" right="35.0" top="0.0" />
+                    </padding>
+
+                    <VBox spacing="4.0">
+                        <Label style="-fx-text-fill: white; -fx-font-size: 25px; -fx-font-weight: bold;" text="Búnker Pacífico" />
+                        <Label style="-fx-text-fill: #C9D0D8; -fx-font-size: 12px;" text="Estudio de grabación y salas de ensayo" />
+                    </VBox>
+
+                    <Pane HBox.hgrow="ALWAYS" />
+
+                    <Label style="-fx-text-fill: #45C9C7; -fx-font-size: 48px; -fx-font-weight: bold;" text="〰" />
+
+                    <VBox alignment="CENTER_RIGHT">
+                        <Label style="-fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold;" text="BÚNKER PACÍFICO" />
+                        <Label style="-fx-text-fill: #45C9C7; -fx-font-size: 7px;" text="ESTUDIO DE GRABACIÓN Y SALAS DE ENSAYO" />
+                    </VBox>
+                </HBox>
+
+                <Pane prefHeight="4.0" style="-fx-background-color: #45C9C7;" />
+            </VBox>
+        </top>
+
+        <center>
+            <StackPane alignment="CENTER">
+                <VBox alignment="CENTER" maxWidth="410.0" prefWidth="410.0" spacing="18.0" style="-fx-background-color: white; -fx-background-radius: 12; -fx-border-color: #DDE3E8; -fx-border-radius: 12; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 18, 0.2, 0, 6);">
+
+                    <padding>
+                        <Insets bottom="32.0" left="35.0" right="35.0" top="32.0" />
+                    </padding>
+
+                    <Label style="-fx-text-fill: #182331; -fx-font-size: 27px; -fx-font-weight: bold;" text="Iniciar sesión" />
+
+                    <Label alignment="CENTER" style="-fx-text-fill: #687580; -fx-font-size: 14px;" text="Bienvenido al sistema de reservas" />
+
+                    <VBox maxWidth="Infinity" spacing="7.0">
+                        <Label style="-fx-text-fill: #182331; -fx-font-size: 13px; -fx-font-weight: bold;" text="Correo electrónico" />
+                        <TextField fx:id="correoField" maxWidth="Infinity" prefHeight="42.0" promptText="Ingresa tu correo electrónico" style="-fx-background-color: #FFFFFF; -fx-border-color: #C9D3DA; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 0 12 0 12; -fx-font-size: 13px;" />
+                    </VBox>
+
+                    <VBox maxWidth="Infinity" spacing="7.0">
+                        <Label style="-fx-text-fill: #182331; -fx-font-size: 13px; -fx-font-weight: bold;" text="Contraseña" />
+                        <PasswordField fx:id="contrasenaField" maxWidth="Infinity" prefHeight="42.0" promptText="Ingresa tu contraseña" style="-fx-background-color: #FFFFFF; -fx-border-color: #C9D3DA; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 0 12 0 12; -fx-font-size: 13px;" />
+                    </VBox>
+
+                    <HBox alignment="CENTER_RIGHT" maxWidth="Infinity">
+                        <Hyperlink onAction="#recuperarContrasena" style="-fx-text-fill: #159E9E; -fx-font-size: 12px;" text="¿Olvidaste tu contraseña?" />
+                    </HBox>
+
+                    <Button defaultButton="true" maxWidth="Infinity" onAction="#iniciarSesion" prefHeight="44.0" style="-fx-background-color: #45C9C7; -fx-text-fill: #182331; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 6; -fx-cursor: hand;" text="Iniciar sesión" />
+
+                    <HBox alignment="CENTER" maxWidth="Infinity" spacing="5.0">
+                        <Label style="-fx-text-fill: #687580; -fx-font-size: 12px;" text="¿No tienes una cuenta?" />
+                        <Hyperlink onAction="#crearCuenta" style="-fx-text-fill: #E96A5B; -fx-font-size: 12px; -fx-font-weight: bold;" text="Crear una cuenta" />
+                    </HBox>
+
+                    <Label fx:id="mensajeLabel" alignment="CENTER" maxWidth="Infinity" style="-fx-text-fill: #E96A5B; -fx-font-size: 12px;" wrapText="true" />
+                </VBox>
+            </StackPane>
+        </center>
+    </BorderPane>
+</AnchorPane>
