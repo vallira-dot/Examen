@@ -12,7 +12,7 @@ import java.net.URL;
 public class MainApp extends Application {
 
     private static final String FXML_PATH = "/com/example/bunkerpacifico/ventana-principal.fxml";
-    private static final String CSS_PATH = "/com/example/bunkerpacifico/view/estilo/estilo.css";
+    private static final String CSS_PATH = "/com/example/bunkerpacifico/estilo.css";
 
     @Override
     public void start(Stage stage) throws IOException {

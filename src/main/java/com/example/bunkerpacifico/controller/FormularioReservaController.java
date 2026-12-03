@@ -5,11 +5,17 @@ import com.example.bunkerpacifico.repository.*;
 import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
 
+import java.io.IOException;
+import java.net.URL;
 import java.sql.SQLException;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
@@ -95,56 +101,36 @@ public class FormularioReservaController {
         recalcularCostoEstimado();
         if ("Finalizada".equals(r.getEstado())) bloquearEdicionFinalizada();
     }
-
+    
     private void abrirDialogoNuevoCliente() {
-        Dialog<Cliente> dialog = new Dialog<>();
-        dialog.setTitle("Nuevo cliente");
-        dialog.setHeaderText("Registrar nuevo cliente");
-        if (btnNuevoCliente != null && btnNuevoCliente.getScene() != null) {
-            dialog.initOwner(btnNuevoCliente.getScene().getWindow());
+        URL fxmlUrl = getClass().getResource("/com/example/bunkerpacifico/formulario-cliente.fxml");
+        if (fxmlUrl == null) {
+            mostrarError("No se encontró el FXML del cliente.");
+            return;
         }
-        ButtonType btnOkType = new ButtonType("Guardar cliente", ButtonBar.ButtonData.OK_DONE);
-        dialog.getDialogPane().getButtonTypes().addAll(btnOkType, ButtonType.CANCEL);
+        try {
+            FXMLLoader loader = new FXMLLoader(fxmlUrl);
+            Parent root = loader.load();
+            FormularioClienteController controller = loader.getController();
 
-        GridPane grid = new GridPane();
-        grid.setHgap(10); grid.setVgap(10);
-        grid.setPadding(new Insets(20, 24, 12, 24));
-        TextField txtRut = new TextField(); txtRut.setPromptText("12345678-9");
-        TextField txtNombre = new TextField(); txtNombre.setPromptText("Nombre completo");
-        TextField txtTel = new TextField(); txtTel.setPromptText("912345678");
-        Label lblErr = new Label(); lblErr.setStyle("-fx-text-fill: #c62828; -fx-font-weight: bold;"); lblErr.setWrapText(true);
+            Stage dialog = new Stage();
+            dialog.setTitle("Nuevo cliente");
+            dialog.initModality(Modality.APPLICATION_MODAL);
+            dialog.initOwner(btnNuevoCliente.getScene().getWindow());
+            dialog.setScene(new Scene(root));
+            dialog.setResizable(false);
+            dialog.showAndWait();
 
-        grid.add(new Label("RUT:"), 0, 0); grid.add(txtRut, 1, 0);
-        grid.add(new Label("Nombre:"), 0, 1); grid.add(txtNombre, 1, 1);
-        grid.add(new Label("Teléfono:"), 0, 2); grid.add(txtTel, 1, 2);
-        grid.add(lblErr, 0, 3, 2, 1);
-        dialog.getDialogPane().setContent(grid);
-
-        final Cliente[] creado = new Cliente[1];
-        Button btOk = (Button) dialog.getDialogPane().lookupButton(btnOkType);
-        btOk.addEventFilter(ActionEvent.ACTION, ev -> {
-            try {
-                Cliente nuevo = new Cliente(txtRut.getText(), txtNombre.getText(), txtTel.getText());
-                if (clienteDao.buscarPorRut(nuevo.getRut()) != null) {
-                    lblErr.setText("Ya existe un cliente con el RUT " + nuevo.getRut() + ".");
-                    ev.consume();
-                    return;
-                }
-                clienteDao.insertar(nuevo);
-                creado[0] = nuevo;
-            } catch (IllegalArgumentException | SQLException ex) {
-                lblErr.setText(ex.getMessage());
-                ev.consume();
+            Cliente nuevo = controller.getClienteGuardado();
+            if (nuevo != null) {
+                cargarClientes(nuevo);
+                lblMensaje.setStyle("-fx-text-fill: #0F766E;");
+                lblMensaje.setText("Cliente registrado: " + nuevo.getNombreCompleto());
+                recalcularCostoEstimado();
             }
-        });
-
-        dialog.setResultConverter(b -> b == btnOkType ? creado[0] : null);
-        dialog.showAndWait().ifPresent(c -> {
-            cargarClientes(c);
-            lblMensaje.setStyle("-fx-text-fill: #0F766E;");
-            lblMensaje.setText("Cliente registrado: " + c);
-            recalcularCostoEstimado();
-        });
+        } catch (IOException e) {
+            mostrarError("No se pudo abrir el formulario de cliente: " + e.getMessage());
+        }
     }
 
     private void bloquearEdicionFinalizada() {
@@ -289,7 +275,7 @@ public class FormularioReservaController {
         boolean mismoCliente = reservaEnEdicion != null && cliente.equals(reservaEnEdicion.getCliente())
                 && !"Finalizada".equals(reservaEnEdicion.getEstado());
         if (!mismoCliente && activasCliente >= MAX_CLIENTE) {
-            mostrarError("El cliente ya alcanzó el máximo de " + MAX_CLIENTE + " reservas activas.");
+            mostrarError("El cliente ya alcanzó el máximo permitido de " + MAX_CLIENTE + " reservas activas.");
             return false;
         }
 

@@ -200,6 +200,19 @@ public class ReservaEstudioRepository implements ReservaEstudioDao {
             }
         }
     }
+    //R4
+    @Override
+    public int costoConDescuento(ReservaEstudio reserva) throws SQLException {
+        if (reserva == null){
+            return 0;
+        }
+        if (reserva.getCliente() == null || reserva.getCliente().getRut() == null) {
+            return reserva.calcularCostoTotal();
+        }
+        int activas = contarActivasPorRut(reserva.getCliente().getRut());
+        boolean aplicaDescuento = !"Finalizada".equals(reserva.getEstado()) && activas >= 3;
+        return reserva.calcularCostoTotal(aplicaDescuento);
+    }
 
     @Override
     public int contarActivasPorTipoDb(String tipoReservaDb) throws SQLException {
@@ -259,4 +272,5 @@ public class ReservaEstudioRepository implements ReservaEstudioDao {
             throw new SQLException("Tipo de reserva desconocido en BD: " + tipo);
         }
     }
+
 }
