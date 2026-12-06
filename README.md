@@ -51,7 +51,7 @@ URL: https://github.com/vallira-dot/Examen.git
 --- 
 ## Credenciales de prueba:
 Si se ejecutó el bloque SQL disponible, ingresar con los siguientes datos:
-- Correo: admin@bunker.cl
+- Correo: admin@bunkerpacifico.cl
 - Contraseña: 1234
 
 ## Autores:
